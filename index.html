@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shraki Candles - Luxury Handcrafted Scented Candles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Subtle Background Animations */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(247, 147, 30, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 204, 2, 0.05) 0%, transparent 50%);
+            animation: backgroundPulse 12s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        @keyframes backgroundPulse {
+            0% { 
+                opacity: 0.3;
+                transform: scale(1) rotate(0deg);
+            }
+            50% { 
+                opacity: 0.5;
+                transform: scale(1.05) rotate(1deg);
+            }
+            100% { 
+                opacity: 0.3;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Floating Particles Background - More Subtle */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, rgba(255, 107, 53, 0.15), transparent),
+                radial-gradient(1px 1px at 40px 70px, rgba(247, 147, 30, 0.15), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255, 204, 2, 0.1), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255, 107, 53, 0.15), transparent),
+                radial-gradient(1px 1px at 160px 30px, rgba(247, 147, 30, 0.15), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: floatingParticles 30s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes floatingParticles {
+            0% { transform: translateY(0px) translateX(0px); }
+            100% { transform: translateY(-100px) translateX(-100px); }
+        }
+
+        .luxury-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2d1810 50%, #1a1a1a 75%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .luxury-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(247, 147, 30, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(255, 204, 2, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(45, 24, 16, 0.9) 100%);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.05), transparent);
+            animation: headerShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes headerShimmer {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .logo:hover::after {
+            opacity: 1;
+        }
+
+        .flame-icon {
+            width: 50px;
+            height: 60px;
+            margin-right: 20px;
+            animation: luxuryFlicker 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
+        }
+
+        @keyframes luxuryFlicker {
+            0% { 
+                transform: rotate(-1deg) scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
+            }
+            25% { 
+                transform: rotate(0.5deg) scale(1.01);
+                filter: drop-shadow(0 0 10px rgba(247, 147, 30, 0.5));
+            }
+            50% { 
+                transform: rotate(1deg) scale(1.02);
+                filter: drop-shadow(0 0 12px rgba(255, 204, 2, 0.6));
+            }
+            75% { 
+                transform: rotate(-0.5deg) scale(1.01);
+                filter: drop-shadow(0 0 10px rgba(247, 147, 30, 0.5));
+            }
+            100% { 
+                transform: rotate(-1deg) scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
+            }
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: luxuryGradient 5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        @keyframes luxuryGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.08), rgba(247, 147, 30, 0.08));
+            border-radius: 25px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc02;
+            transform: translateY(-2px);
+            text-shadow: 0 0 15px rgba(255, 204, 2, 0.3);
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 50%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            transition: all 0.4s ease;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .hero {
+            height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2d1810 50%, #1a1a1a 75%, #0a0a0a 100%);
+        }
+
+        /* Hero Background with Image */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://z-cdn-media.chatglm.cn/files/84208441-dc18-4f9a-b2d6-d5b3a39447ea_undefined_i_am_uploading_candl.png?auth_key=1790866108-cc56b1a7cab249bf9df384a293ecd19b-0-0d2dcc4f9c6472f19511917e9a8ab23c') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        /* Advanced Hero Animations - More Subtle */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255, 107, 53, 0.05) 60deg, transparent 120deg),
+                conic-gradient(from 180deg at 30% 70%, transparent 0deg, rgba(247, 147, 30, 0.05) 60deg, transparent 120deg),
+                conic-gradient(from 90deg at 70% 30%, transparent 0deg, rgba(255, 204, 2, 0.03) 60deg, transparent 120deg);
+            animation: heroSpiral 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heroSpiral {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 3rem;
+            animation: luxuryFadeInUp 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes luxuryFadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: luxuryTextGradient 8s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.2);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        @keyframes luxuryTextGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffcc02;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 204, 2, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            color: #f5f5f5;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            background-size: 300% 300%;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 53, 0.3),
+                0 0 20px rgba(255, 204, 2, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            animation: buttonGradient 4s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: conic-gradient(from 0deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2), rgba(255, 204, 2, 0.2), rgba(255, 107, 53, 0.2));
+            border-radius: 50px;
+            opacity: 0;
+            animation: buttonHalo 3s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes buttonHalo {
+            0% { 
+                opacity: 0;
+                transform: scale(1);
+            }
+            100% { 
+                opacity: 0.3;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05) rotateX(5deg);
+            box-shadow: 
+                0 20px 50px rgba(255, 107, 53, 0.5),
+                0 0 40px rgba(255, 204, 2, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 204, 2, 0.6);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .cta-button:hover::after {
+            opacity: 1;
+            animation: buttonHaloHover 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes buttonHaloHover {
+            0% { 
+                transform: scale(1.05) rotate(0deg);
+            }
+            100% { 
+                transform: scale(1.1) rotate(180deg);
+            }
+        }
+
+        .cta-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .section {
+            padding: 8rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 3rem;
+            padding-right: 3rem;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 107, 53, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(247, 147, 30, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: sectionTitleGradient 5s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.15);
+            letter-spacing: 2px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .section h2::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2), rgba(255, 204, 2, 0.2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transform: translateZ(-10px) scale(1.05);
+            filter: blur(2px);
+            opacity: 0.5;
+            animation: textGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { 
+                opacity: 0.2;
+                transform: translateZ(-10px) scale(1.05);
+            }
+            100% { 
+                opacity: 0.6;
+                transform: translateZ(-15px) scale(1.1);
+            }
+        }
+
+        @keyframes sectionTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #cccccc;
+            margin-bottom: 5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 107, 53, 0.03) 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        /* Advanced Card Animations - More Subtle */
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 107, 53, 0.05), transparent, rgba(247, 147, 30, 0.05), transparent);
+            animation: cardRotate 10s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes cardRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.05), rgba(247, 147, 30, 0.05));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03) rotateX(3deg);
+            box-shadow: 
+                0 30px 60px rgba(255, 107, 53, 0.3),
+                0 0 40px rgba(255, 204, 2, 0.2),
+                inset 0 0 30px rgba(255, 107, 53, 0.08);
+            border-color: rgba(255, 204, 2, 0.6);
+            filter: brightness(1.08);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05) rotateY(3deg);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.2);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .product-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.3);
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-image:hover::before {
+            opacity: 1;
+        }
+
+        .candle-flame {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 40px;
+            opacity: 0;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+        }
+
+        .product-image:hover .candle-flame {
+            opacity: 1;
+            animation: flameFlicker 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameFlicker {
+            0% { 
+                transform: rotate(-1deg) scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+            }
+            25% { 
+                transform: rotate(0.5deg) scale(1.05);
+                filter: drop-shadow(0 0 10px rgba(247, 147, 30, 0.7));
+            }
+            50% { 
+                transform: rotate(1deg) scale(1.1);
+                filter: drop-shadow(0 0 12px rgba(255, 204, 2, 0.8));
+            }
+            75% { 
+                transform: rotate(-0.5deg) scale(1.05);
+                filter: drop-shadow(0 0 10px rgba(247, 147, 30, 0.7));
+            }
+            100% { 
+                transform: rotate(-1deg) scale(1);
+                filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
+            }
+        }
+
+        .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-image:hover .floating-particles {
+            opacity: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #ffcc02, transparent);
+            border-radius: 50%;
+            animation: floatUp 4s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+        .particle:nth-child(3) { left: 60%; animation-delay: 1s; }
+        .particle:nth-child(4) { left: 80%; animation-delay: 1.5s; }
+
+        @keyframes floatUp {
+            0% {
+                bottom: 0;
+                opacity: 1;
+                transform: translateX(0);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateX(8px);
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(-8px);
+            }
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffcc02;
+            text-shadow: 0 0 15px rgba(255, 204, 2, 0.2);
+        }
+
+        .product-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .review-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.3), rgba(247, 147, 30, 0.3), rgba(255, 204, 2, 0.3), rgba(255, 107, 53, 0.3));
+            border-radius: 22px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            animation: reviewBorder 4s linear infinite;
+        }
+
+        .review-card:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes reviewBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 204, 2, 0.05), rgba(247, 147, 30, 0.05));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .review-card:hover::before {
+            opacity: 1;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px) scale(1.03) rotateX(2deg) rotateY(1deg);
+            box-shadow: 
+                0 25px 50px rgba(255, 107, 53, 0.3),
+                0 0 30px rgba(255, 204, 2, 0.2),
+                inset 0 0 20px rgba(255, 107, 53, 0.08);
+            border-color: rgba(255, 204, 2, 0.5);
+            filter: brightness(1.08);
+        }
+
+        .review-card:hover .reviewer-avatar {
+            transform: scale(1.15) rotateY(10deg);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .review-card:hover .stars {
+            animation: starTwinkle 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes starTwinkle {
+            0% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            100% { 
+                transform: scale(1.05);
+                filter: brightness(1.2);
+            }
+        }
+
+        .stars {
+            color: #ffcc02;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 204, 2, 0.3);
+            letter-spacing: 3px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            position: relative;
+        }
+
+        .review-text::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: -15px;
+            font-size: 3rem;
+            color: rgba(255, 107, 53, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .review-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -20px;
+            right: -5px;
+            font-size: 3rem;
+            color: rgba(255, 107, 53, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #ff6b35;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.2);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(247, 147, 30, 0.08) 100%);
+            border-radius: 30px;
+            padding: 5rem;
+            text-align: center;
+            margin: 5rem 0;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                conic-gradient(from 0deg at 25% 25%, rgba(255, 107, 53, 0.05) 0deg, transparent 90deg),
+                conic-gradient(from 90deg at 75% 25%, rgba(247, 147, 30, 0.05) 0deg, transparent 90deg),
+                conic-gradient(from 180deg at 75% 75%, rgba(255, 204, 2, 0.03) 0deg, transparent 90deg),
+                conic-gradient(from 270deg at 25% 75%, rgba(255, 107, 53, 0.05) 0deg, transparent 90deg);
+            animation: contactSpiral 15s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes contactSpiral {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.03); }
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 204, 2, 0.05) 0%, transparent 70%);
+            animation: contactGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes contactGlow {
+            0% { opacity: 0.4; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.03); }
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            font-size: 1.3rem;
+            color: #cccccc;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.4s ease;
+            min-width: 200px;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px) scale(1.03) rotateX(3deg);
+            box-shadow: 
+                0 20px 40px rgba(255, 107, 53, 0.3),
+                0 0 25px rgba(255, 204, 2, 0.2),
+                inset 0 0 15px rgba(255, 107, 53, 0.08);
+            border-color: rgba(255, 204, 2, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.2) rotateY(10deg);
+            filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.6));
+            animation: iconPulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes iconPulse {
+            0% { 
+                transform: scale(1.2) rotateY(10deg);
+                filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.6));
+            }
+            100% { 
+                transform: scale(1.3) rotateY(15deg);
+                filter: drop-shadow(0 0 20px rgba(255, 204, 2, 0.8));
+            }
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            fill: #ff6b35;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.3));
+        }
+
+        .contact-item strong {
+            font-size: 1.2rem;
+            color: #ffcc02;
+            text-shadow: 0 0 10px rgba(255, 204, 2, 0.2);
+        }
+
+        .contact-item span {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(45, 24, 16, 0.9) 100%);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.15);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .instagram-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            background-size: 300% 300%;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 25px rgba(131, 58, 180, 0.3),
+                0 0 15px rgba(253, 29, 29, 0.15);
+            position: relative;
+            overflow: hidden;
+            animation: instagramGradient 4s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes instagramGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .instagram-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .instagram-link:hover::before {
+            left: 100%;
+        }
+
+        .instagram-link::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045, #833ab4);
+            background-size: 400% 400%;
+            border-radius: 52px;
+            opacity: 0;
+            animation: instagramBorder 3s linear infinite;
+            z-index: -1;
+        }
+
+        .instagram-link:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes instagramBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .instagram-link:hover {
+            transform: translateY(-5px) scale(1.05) rotateX(3deg);
+            box-shadow: 
+                0 20px 40px rgba(131, 58, 180, 0.5),
+                0 0 30px rgba(253, 29, 29, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.1);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .instagram-link:hover .instagram-icon {
+            transform: scale(1.15) rotateY(10deg);
+            animation: iconSpin 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes iconSpin {
+            0% { 
+                transform: scale(1.15) rotateY(10deg);
+            }
+            100% { 
+                transform: scale(1.25) rotateY(20deg);
+            }
+        }
+
+        .instagram-icon {
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.5;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+        }
+
+        .instagram-link span {
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .instagram-link:hover span {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.03) 0%, rgba(247, 147, 30, 0.03) 100%);
+            position: relative;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+            width: 100%;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 107, 53, 0.02) 100%);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.2);
+            border-color: rgba(255, 204, 2, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.3));
+        }
+
+        .feature-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #ffcc02;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 204, 2, 0.2);
+        }
+
+        .feature-item p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        /* Center the Luxury Design feature */
+        .feature-item.luxury-design {
+            margin: 0 auto;
+            max-width: 300px;
+        }
+
+        /* Product Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+            margin: 5% auto;
+            padding: 3rem;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            position: relative;
+            animation: modalFadeIn 0.5s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: #ff6b35;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #ffcc02;
+            transform: rotate(90deg);
+        }
+
+        .modal-product-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .modal-product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffcc02;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255, 204, 2, 0.3);
+        }
+
+        .modal-product-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 2rem;
+        }
+
+        .modal-product-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detail-icon {
+            width: 30px;
+            height: 30px;
+            fill: #ff6b35;
+        }
+
+        .detail-text {
+            color: #e0e0e0;
+        }
+
+        .modal-product-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .modal-product-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+            
+            .section h2 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 100vh;
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .flame-icon {
+                width: 40px;
+                height: 48px;
+                margin-right: 15px;
+            }
+            
+            .section {
+                padding: 5rem 1rem;
+            }
+            
+            .section h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 3rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .contact-section {
+                padding: 3rem 2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .about-content {
+                padding: 0 1rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content p {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+            
+            .feature-item {
+                padding: 1.5rem;
+            }
+
+            .modal-product-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .section {
+                padding: 4rem 0.5rem;
+            }
+            
+            .product-card, .review-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .product-image {
+                height: 220px;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .flame-icon {
+                width: 35px;
+                height: 42px;
+                margin-right: 12px;
+            }
+            
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+            
+            .contact-section {
+                padding: 2rem 1rem;
+                margin: 3rem 0;
+            }
+            
+            .contact-item {
+                padding: 1.5rem;
+                min-width: auto;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .product-card, .review-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">
+                <svg class="flame-icon" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient)"/>
+                    <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame)"/>
+                    <rect x="11" y="18" width="2" height="10" fill="#8B4513"/>
+                    <defs>
+                        <linearGradient id="flameGradient" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" style="stop-color:#ff6b35"/>
+                            <stop offset="50%" style="stop-color:#f7931e"/>
+                            <stop offset="100%" style="stop-color:#ffcc02"/>
+                        </linearGradient>
+                        <linearGradient id="innerFlame" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" style="stop-color:#ffcc02"/>
+                            <stop offset="100%" style="stop-color:#ffffff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Shraki Candles</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero luxury-bg">
+        <div class="hero-content">
+            <div class="hero-subtitle">Luxury Aromatherapy</div>
+            <h1>Shraki Candles</h1>
+            <p>Handcrafted Premium Scented Candles that Transform Your Space into a Sanctuary of Elegance</p>
+            <a href="#products" class="cta-button">Discover Luxury</a>
+        </div>
+    </section>
+
+    <section class="about-section luxury-bg">
+        <div class="about-content">
+            <h2 data-text="About Shraki Candles">About Shraki Candles</h2>
+            <p>Founded by Pradnya Jadhav, Shraki Candles represents the pinnacle of luxury aromatherapy. Each candle is meticulously handcrafted using premium natural waxes and the finest essential oils sourced from around the world.</p>
+            <p>Our commitment to excellence ensures that every Shraki candle not only illuminates your space but transforms it into a sanctuary of tranquility and sophistication.</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">🌿</span>
+                    <h3>Natural Ingredients</h3>
+                    <p>100% natural soy wax and premium essential oils for a clean, long-lasting burn</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✋</span>
+                    <h3>Handcrafted Quality</h3>
+                    <p>Each candle is carefully hand-poured with attention to every detail</p>
+                </div>
+                <div class="feature-item luxury-design">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Luxury Design</h3>
+                    <p>Elegant packaging and sophisticated scent profiles for the discerning customer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section luxury-bg">
+        <h2 data-text="Our Exquisite Collection">Our Exquisite Collection</h2>
+        <p class="section-subtitle">Discover our carefully curated selection of premium scented candles, each designed to create a unique ambiance</p>
+        <div class="products-grid">
+            <div class="product-card" onclick="openModal('daisy')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/dd125b60-c28d-4de9-bd9e-1eecc8832bf5_WhatsApp%20Image%202025-09-13%20at%207.09.35%20PM.jpeg?auth_key=1790866108-a500cc237ffd460ebf57d78b40a08acd-0-357c8f830dfe12ca369eb93dd685a1b0" alt="Daisy Flower Candle">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient1)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame1)"/>
+                        <defs>
+                            <linearGradient id="flameGradient1" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame1" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Daisy Flower</h3>
+                <p>Handcrafted daisy candle with white petals and orange center, bringing the beauty of nature indoors. Perfect for creating a fresh, uplifting atmosphere in any room.</p>
+            </div>
+            <div class="product-card" onclick="openModal('floral')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/0e6613af-af19-4d81-a14c-770254720bf0_WhatsApp%20Image%202025-09-13%20at%207.09.33%20PM.jpeg?auth_key=1790866108-ccdef966274942babf6ed0d132676771-0-f0a9d3da105da98a7bdd7833c7e2e88f" alt="Floral Candle Collection">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient2)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame2)"/>
+                        <defs>
+                            <linearGradient id="flameGradient2" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame2" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Floral Candle Collection</h3>
+                <p>Colorful flower-shaped candles in red, orange, yellow, and white. Each candle is meticulously crafted to resemble a blooming flower, adding elegance to your decor.</p>
+            </div>
+            <div class="product-card" onclick="openModal('garden')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ee5d0edd-4ba2-4d25-b114-5266290ad808_WhatsApp%20Image%202025-09-13%20at%207.09.34%20PM.jpeg?auth_key=1790866108-906c9ac2218549f6af8172a64a6cf623-0-1d18e8f967d58f0460b2b10bb198eb3e" alt="Garden Bloom Candle">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient3)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame3)"/>
+                        <defs>
+                            <linearGradient id="flameGradient3" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame3" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Garden Bloom</h3>
+                <p>A vibrant orange-yellow flower candle with brown-red center, inspired by nature's most beautiful blooms. Perfect for bringing outdoor freshness inside your home.</p>
+            </div>
+            <div class="product-card" onclick="openModal('sunflower')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6a0696d1-e536-4361-80af-b5d88ac1b675_WhatsApp%20Image%202025-09-13%20at%207.09.35%20PM%20%281%29.jpeg?auth_key=1790866108-d8a996e1d0a14054b0a8b4c8da65fab5-0-fbd858ba787f9002cf9b373e9a0b898c" alt="Sunflower Candle">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient4)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame4)"/>
+                        <defs>
+                            <linearGradient id="flameGradient4" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame4" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Sunflower Elegance</h3>
+                <p>A beautiful sunflower-shaped candle in a transparent container, surrounded by colorful pebbles. This candle brings warmth and joy to any space with its vibrant design.</p>
+            </div>
+            <div class="product-card" onclick="openModal('luxury')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/2030d322-d021-4510-83ae-1d4ab3d2c7ef_WhatsApp%20Image%202025-09-13%20at%207.09.36%20PM%20%281%29.jpeg?auth_key=1790866108-3e198f18b792407f84d2681e65eb9694-0-0e6db6e5824e72d35d80c69e85836222" alt="Luxury Red Collection">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient5)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame5)"/>
+                        <defs>
+                            <linearGradient id="flameGradient5" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame5" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Luxury Red Collection</h3>
+                <p>Exquisite red-pink flower-shaped candles in a gold-framed container, surrounded by pearls and decorative elements. Perfect for special occasions and elegant home decor.</p>
+            </div>
+            <div class="product-card" onclick="openModal('festive')">
+                <div class="product-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a113b6e0-b8ba-4ab9-b6e1-bf32b04a5507_WhatsApp%20Image%202025-09-03%20at%2011.36.33%20AM%20%281%29.jpeg?auth_key=1790866108-d1c97a794feb4e31aab4bfe4c1d0b485-0-e32f7418daea58218fc8006a9c525607" alt="Festive Collection">
+                    <svg class="candle-flame" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C12 2 8 6 8 12C8 16 10 18 12 18C14 18 16 16 16 12C16 6 12 2 12 2Z" fill="url(#flameGradient7)"/>
+                        <path d="M12 8C12 8 10 10 10 13C10 15 11 16 12 16C13 16 14 15 14 13C14 10 12 8 12 8Z" fill="url(#innerFlame7)"/>
+                        <defs>
+                            <linearGradient id="flameGradient7" x1="12" y1="2" x2="12" y2="18" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ff6b35"/>
+                                <stop offset="50%" style="stop-color:#f7931e"/>
+                                <stop offset="100%" style="stop-color:#ffcc02"/>
+                            </linearGradient>
+                            <linearGradient id="innerFlame7" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" style="stop-color:#ffcc02"/>
+                                <stop offset="100%" style="stop-color:#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                <h3>Festive Collection</h3>
+                <p>Special edition candles featuring a red elephant god statue with gold decorations, accompanied by uniquely shaped candles in pink, white, and orange with gold and silver foil accents.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section luxury-bg">
+        <h2 data-text="Testimonials from Our Valued Customers">Testimonials from Our Valued Customers</h2>
+        <p class="section-subtitle">Discover why our customers choose Shraki Candles for their luxury aromatherapy experience</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="reviewer-avatar">A</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Absolutely love the Daisy Flower candle! The scent is so calming and the quality is exceptional. The burn time is incredible and it fills my entire bedroom with the most relaxing fragrance. Will definitely order more!</p>
+                <p class="reviewer-name">Akshay</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-avatar">T</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">The Floral Candle Collection creates such a warm atmosphere in my home. The fragrance lasts for hours and burns evenly without any tunneling. The packaging is also beautiful - perfect for gifting. Highly recommend!</p>
+                <p class="reviewer-name">Tejaswini</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-avatar">A</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Amazing quality candles! The Garden Bloom is my favorite - it instantly brightens my mood and energizes my workspace. Great customer service too! Pradnya is so responsive and helpful.</p>
+                <p class="reviewer-name">Amrut</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-avatar">A</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Beautiful candles with incredible scents. The Sunflower Elegance is perfect for special occasions and romantic dinners. The quality is premium and I love supporting this local business!</p>
+                <p class="reviewer-name">Akshata</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-avatar">K</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">The Luxury Red Collection candle transports me to a peaceful place every time I light it. Excellent craftsmanship and the most elegant packaging I've seen. Will be a repeat customer for sure!</p>
+                <p class="reviewer-name">Komal</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-avatar">S</div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Shraki Candles are simply the best! The Festive Collection helps me relax after long days at work. Premium quality at great prices - you can feel the luxury in every detail!</p>
+                <p class="reviewer-name">Sofiya</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-section">
+            <h2 data-text="Get in Touch">Get in Touch</h2>
+            <p>Ready to transform your space with our handcrafted candles?</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 4L9 7V9C9 10.1 9.9 11 11 11V22H13V11C14.1 11 15 10.1 15 9Z"/>
+                    </svg>
+                    <div>
+                        <strong>Owner</strong><br>
+                        Pradnya Jadhav
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
+                    </svg>
+                    <div>
+                        <strong>Phone</strong><br>
+                        +91 97658 77694
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <a href="https://www.instagram.com/shrakicandles" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <div>
+                            <strong>Instagram</strong><br>
+                            @shrakicandles
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/shrakicandles" target="_blank" rel="noopener noreferrer" class="instagram-link">
+                <svg class="instagram-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Follow @shrakicandles</span>
+            </a>
+        </div>
+        <p>&copy; 2024 Shraki Candles. Handcrafted with love by Pradnya Jadhav.</p>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" class="modal-product-image" src="" alt="">
+            <h2 id="modalTitle" class="modal-product-title"></h2>
+            <p id="modalDescription" class="modal-product-description"></p>
+            <div class="modal-product-details">
+                <div class="detail-item">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 4L9 7V9C9 10.1 9.9 11 11 11V22H13V11C14.1 11 15 10.1 15 9Z"/>
+                    </svg>
+                    <span class="detail-text">Handcrafted with care</span>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7V12C2 16.5 4.23 20.68 7.62 23.15L12 24L16.38 23.15C19.77 20.68 22 16.5 22 12V7L12 2Z"/>
+                    </svg>
+                    <span class="detail-text">Premium quality materials</span>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span class="detail-text">Long-lasting fragrance</span>
+                </div>
+            </div>
+            <a href="https://wa.me/919765877694?text=Hi%20Pradnya%2C%20I'm%20interested%20in%20your%20handcrafted%20candles.%20Could%20you%20please%20provide%20more%20information%3F" target="_blank" class="modal-product-button">Order Now</a>
+        </div>
+    </div>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+
+        // Add animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.product-card, .review-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Product Modal Functions
+        const productData = {
+            daisy: {
+                image: 'https://z-cdn-media.chatglm.cn/files/dd125b60-c28d-4de9-bd9e-1eecc8832bf5_WhatsApp%20Image%202025-09-13%20at%207.09.35%20PM.jpeg?auth_key=1790866108-a500cc237ffd460ebf57d78b40a08acd-0-357c8f830dfe12ca369eb93dd685a1b0',
+                title: 'Daisy Flower Candle',
+                description: 'Our Daisy Flower candle captures the essence of a blooming garden with its delicate white petals and vibrant orange center. Handcrafted with premium soy wax and infused with a subtle floral fragrance, this candle brings the beauty of nature indoors. Perfect for creating a fresh, uplifting atmosphere in any room, it burns with a clean, even flame.'
+            },
+            floral: {
+                image: 'https://z-cdn-media.chatglm.cn/files/0e6613af-af19-4d81-a14c-770254720bf0_WhatsApp%20Image%202025-09-13%20at%207.09.33%20PM.jpeg?auth_key=1790866108-ccdef966274942babf6ed0d132676771-0-f0a9d3da105da98a7bdd7833c7e2e88f',
+                title: 'Floral Candle Collection',
+                description: 'Our Floral Candle Collection features a vibrant assortment of flower-shaped candles in red, orange, yellow, and white. Each candle is meticulously crafted to resemble a blooming flower, adding elegance to your decor. Made with premium soy wax and infused with delicate floral fragrances, these candles create a harmonious blend of colors and scents that transform any space into a garden paradise.'
+            },
+            garden: {
+                image: 'https://z-cdn-media.chatglm.cn/files/ee5d0edd-4ba2-4d25-b114-5266290ad808_WhatsApp%20Image%202025-09-13%20at%207.09.34%20PM.jpeg?auth_key=1790866108-906c9ac2218549f6af8172a64a6cf623-0-1d18e8f967d58f0460b2b10bb198eb3e',
+                title: 'Garden Bloom Candle',
+                description: 'Inspired by nature\'s most beautiful blooms, our Garden Bloom candle features a vibrant orange-yellow flower with a rich brown-red center. This stunning piece captures the essence of a sun-drenched garden in full bloom. Crafted with premium soy wax and infused with a refreshing floral fragrance, it brings outdoor freshness inside your home, creating a bright and cheerful ambiance.'
+            },
+            sunflower: {
+                image: 'https://z-cdn-media.chatglm.cn/files/6a0696d1-e536-4361-80af-b5d88ac1b675_WhatsApp%20Image%202025-09-13%20at%207.09.35%20PM%20%281%29.jpeg?auth_key=1790866108-d8a996e1d0a14054b0a8b4c8da65fab5-0-fbd858ba787f9002cf9b373e9a0b898c',
+                title: 'Sunflower Elegance Candle',
+                description: 'Our Sunflower Elegance candle brings warmth and joy to any space with its vibrant design. This beautiful sunflower-shaped candle is presented in a transparent container and surrounded by colorful pebbles, creating a stunning visual display. Made with premium soy wax and infused with a subtle honey-like fragrance, it evokes the feeling of a sun-drenched meadow in full bloom.'
+            },
+            luxury: {
+                image: 'https://z-cdn-media.chatglm.cn/files/2030d322-d021-4510-83ae-1d4ab3d2c7ef_WhatsApp%20Image%202025-09-13%20at%207.09.36%20PM%20%281%29.jpeg?auth_key=1790866108-3e198f18b792407f84d2681e65eb9694-0-0e6db6e5824e72d35d80c69e85836222',
+                title: 'Luxury Red Collection',
+                description: 'Our Luxury Red Collection exemplifies sophistication and elegance. These exquisite red-pink flower-shaped candles are presented in a gold-framed container and surrounded by pearls and decorative elements. Perfect for special occasions and elegant home decor, they create a romantic and luxurious atmosphere. Crafted with premium soy wax and infused with a rich rose fragrance, they offer both visual beauty and captivating scent.'
+            },
+            festive: {
+                image: 'https://z-cdn-media.chatglm.cn/files/a113b6e0-b8ba-4ab9-b6e1-bf32b04a5507_WhatsApp%20Image%202025-09-03%20at%2011.36.33%20AM%20%281%29.jpeg?auth_key=1790866108-d1c97a794feb4e31aab4bfe4c1d0b485-0-e32f7418daea58218fc8006a9c525607',
+                title: 'Festive Collection',
+                description: 'Our Festive Collection celebrates tradition and artistry with these special edition candles. Featuring a red elephant god statue with gold decorations, accompanied by uniquely shaped candles in pink, white, and orange with gold and silver foil accents, this collection is perfect for festive occasions and spiritual ceremonies. Each piece is meticulously crafted to honor cultural heritage while maintaining our commitment to luxury and quality.'
+            }
+        };
+
+        function openModal(productId) {
+            const modal = document.getElementById('productModal');
+            const product = productData[productId];
+            
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalTitle').textContent = product.title;
+            document.getElementById('modalDescription').textContent = product.description;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
